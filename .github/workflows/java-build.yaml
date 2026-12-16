@@ -1,6 +1,6 @@
 name: Java CI pipeline
 
-on:
+'on':
    push: 
        branches: 
          -main
@@ -8,24 +8,24 @@ on:
 
 jobs:
   build:
-      runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
-      steps:
-        - name: Checkout Code
-          uses: actions/checkout@v4
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-        - name: Setup Java
-          uses: actions/setup-java@v4
-          with:
-             distribution: 'temurin'
-             java-version: '17'
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
              
-         - name: Build and Test
-           run: ./mvnw clean verify
+      - name: Build and Test
+        run: ./mvnw clean verify
 
-         - name: Upload JAR Artifact
-           uses: actions/upload-artifact@v4
-           with:
-             name: Petclinic-Jar
-             path: target/*.jar
+      - name: Upload JAR Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Petclinic-Jar
+          path: target/*.jar
         
