@@ -40,14 +40,14 @@ jobs:
           
       - name: Verify Appication
         run: |
-        for i  in $(seq 1 60); do
-          if curl --fail --silent http://localhost:8080/ > /dev/null; then
-            echo "Applicaton started successfully!"
-            exit 0
-          fi
-          sleep 5
-        done
-        cat app.log
-        exit 1
+          for i  in $(seq 1 60); do
+            if curl --fail --silent http://localhost:8080/ > /dev/null; then
+              echo "Applicaton started successfully!"
+              exit 0
+            fi
+            sleep 5
+          done
+          cat app.log
+          exit 1
 
     
