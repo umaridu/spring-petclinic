@@ -1,0 +1,52 @@
+name: Java CD pipline
+
+on:
+  workflow_run:
+    workflows: ["Java CI pipeline"]
+    types:
+      - completed
+    branches:
+      - main
+      
+permissions:
+  actions: read
+  contents: read
+  
+jobs:
+  deploy-test:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download CI Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: petclinic-jar
+          path: artifact
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          
+      - name: Start Application
+        run: |
+          java-jar artifact/*.jar > app.log 2>&1 &
+          echo $! > app.pid
+          
+      - name: Verify Appication
+        run: |
+        for i  in $(seq 1 60); do
+          if curl --fail --silent http://localhost:8080/ > /dev/null; then
+            echo "Applicaton started successfully!"
+            exit 0
+          fi
+          sleep 5
+        done
+        cat app.log
+        exit 1
+
+    
