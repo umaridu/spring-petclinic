@@ -46,7 +46,12 @@ jobs:
             --dir artifact
             
           ls -lh artifact
-
+          
+      - name: Check download Files
+       run: |
+         echo "Download files:"
+         find artifact -type f
+         
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
