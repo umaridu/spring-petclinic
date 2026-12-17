@@ -27,7 +27,7 @@ jobs:
       - name: Download CI Artifact
         uses: actions/download-artifact@v4
         with:
-          name: petclinic-jar
+          artifact-ids: 17100942693
           path: artifact
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
