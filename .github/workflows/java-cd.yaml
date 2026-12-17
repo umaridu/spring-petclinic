@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CI_RUN_ID: ${{ github.event.workflow_run.id }}
-          REPO: ${{  github.repository }}
+          REPO: ${{ github.repository }}
         run: |
           echo "Repository: $REPO"
           echo "CI Run ID: $CI_RUN_ID"
@@ -43,8 +43,8 @@ jobs:
           mkdir -p artifact
           gh run download "$CI_RUN_ID" \
             --repo "$REPO" \
-            --name petclinic-jar \
             --dir artifact
+            
           ls -lh artifact
 
       - name: Setup Java
