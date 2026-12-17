@@ -24,20 +24,20 @@ jobs:
           echo "CI Run ID: ${{ github.event.workflow_run.id }}"
           echo "CI Status: ${{github.event.workflow_run.conclusion }}"
 
-      - name:  List CI Artifact
+      - name:  Debug Artifact Access
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CI-RUN_ID: ${{ github.event.workflow_run.id }}
+          CI_RUN_ID: ${{ github.event.workflow_run.id }}
           REPO: ${{  github.repository }}
         run: |
-          echo "CI Run ID: $CI-RUN-ID"
-          gh api "repos/$REPO/actions/runs/$CI_RUN_ID/artifacts" \
-            --jq ' .artifacts[] | {id, name, expired, workflow_run}'
+          echo "Repository: $REPO"
+          echo "CI Run ID: $CI_RUN_ID"
+          gh api "repos/$REPO/actions/runs/$CI_RUN_ID/artifacts" 
           
       - name: Download CI Artifact
         uses: actions/download-artifact@v4
         with:
-          artifact-ids: 17100942693
+          name: petclinic-jar
           path: artifact
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
