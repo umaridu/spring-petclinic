@@ -47,9 +47,9 @@ jobs:
             
           ls -lh artifact
           
-      - name: Check download Files
+      - name: Check downloaded Files
        run: |
-         echo "Download files:"
+         echo "Downloaded files:"
          find artifact -type f
          
       - name: Setup Java
