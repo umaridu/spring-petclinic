@@ -35,12 +35,17 @@ jobs:
           gh api "repos/$REPO/actions/runs/$CI_RUN_ID/artifacts" 
           
       - name: Download CI Artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: petclinic-jar
-          path: artifact
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI_RUN_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{  github.repository }}
+        run: |
+          mkdir -p artifact
+          gh run download "$CI_RUN_ID" \
+            --repo "$REPO" \
+            --name petclinic-jar \
+            --dir artifact
+          ls -lh artifact
 
       - name: Setup Java
         uses: actions/setup-java@v4
