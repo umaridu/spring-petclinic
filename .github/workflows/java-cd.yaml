@@ -29,7 +29,7 @@ jobs:
             --repo "$REPO" \
             --dir artifact
           
-      - name: Check downloaded Files
+      - name: Check Downloaded Files
        run: |
          echo "Downloaded files:"
          find artifact -type f
@@ -45,12 +45,12 @@ jobs:
         
       - name: Start Application
         run: |
-          JAR_FILE=$(find artifact -type f -name "*.jar"  head -n 1)
+          JAR_FILE=$(find artifact -type f -name "*.jar" | head -n 1)
           if [ -z "$JAR_FILE" ]; then
             echo "ERROR: No JAR file found"
             exit 1
           fi
-          echo "Startig $JAR_FILE"
+          echo "Startig appication from  $JAR_FILE"
           java-jar "$JAR_FILE" > app.log 2>&1 &
           echo $! > app.pid
           
