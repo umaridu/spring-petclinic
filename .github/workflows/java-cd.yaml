@@ -18,6 +18,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name:  Check CI Run ID
+        run: |
+          echo "Trigger: ${{ github.event_name }}"
+          echo "CI Run ID: ${{ github.event.workflow_run.id }}"
+          echo "CI Status: ${{github.event.workflow_run.conclusion }}"
+          
       - name: Download CI Artifact
         uses: actions/download-artifact@v4
         with:
