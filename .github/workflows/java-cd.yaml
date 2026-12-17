@@ -22,7 +22,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CI_RUN_ID: ${{ github.event.workflow_run.id }}
-          REPO: ${{  github.repository }}
+          REPO: ${{ github.repository }}
         run: |
           mkdir -p artifact
           gh run download "$CI_RUN_ID" \
@@ -46,11 +46,13 @@ jobs:
       - name: Start Application
         run: |
           JAR_FILE=$(find artifact -type f -name "*.jar" | head -n 1)
+          
           if [ -z "$JAR_FILE" ]; then
             echo "ERROR: No JAR file found"
             exit 1
           fi
-          echo "Startig appication from  $JAR_FILE"
+          
+          echo "Startig appication: $JAR_FILE"
           java-jar "$JAR_FILE" > app.log 2>&1 &
           echo $! > app.pid
           
