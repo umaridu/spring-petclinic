@@ -23,6 +23,16 @@ jobs:
           echo "Trigger: ${{ github.event_name }}"
           echo "CI Run ID: ${{ github.event.workflow_run.id }}"
           echo "CI Status: ${{github.event.workflow_run.conclusion }}"
+
+      - name:  List CI Artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI-RUN_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{  github.repository }}
+        run: |
+          echo "CI Run ID: $CI-RUN-ID"
+          gh api "repos/$REPO/actions/runs/$CI_RUN_ID/artifacts" \
+            --jq ' .artifacts[] | {id, name, expired, workflow_run}'
           
       - name: Download CI Artifact
         uses: actions/download-artifact@v4
