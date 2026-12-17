@@ -1,7 +1,6 @@
 name: Java CD pipline
 
 on:
-  workflow_dispatch:
   workflow_run:
     workflows: ["Java CI pipeline"]
     types:
