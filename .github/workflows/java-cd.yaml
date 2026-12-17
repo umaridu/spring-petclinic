@@ -18,22 +18,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name:  Check CI Run ID
-        run: |
-          echo "Trigger: ${{ github.event_name }}"
-          echo "CI Run ID: ${{ github.event.workflow_run.id }}"
-          echo "CI Status: ${{github.event.workflow_run.conclusion }}"
 
-      - name:  Debug Artifact Access
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CI_RUN_ID: ${{ github.event.workflow_run.id }}
-          REPO: ${{ github.repository }}
-        run: |
-          echo "Repository: $REPO"
-          echo "CI Run ID: $CI_RUN_ID"
-          gh api "repos/$REPO/actions/runs/$CI_RUN_ID/artifacts" 
-          
       - name: Download CI Artifact
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,8 +29,6 @@ jobs:
           gh run download "$CI_RUN_ID" \
             --repo "$REPO" \
             --dir artifact
-            
-          ls -lh artifact
           
       - name: Check downloaded Files
        run: |
@@ -57,10 +40,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          
+
+      - name: Check Java Version
+        run: java -version
+        
       - name: Start Application
         run: |
-          java-jar artifact/*.jar > app.log 2>&1 &
+          JAR_FILE=$(find artifact -type f -name "*.jar"  head -n 1)
+          if [ -z "$JAR_FILE" ]; then
+            echo "ERROR: No JAR file found"
+            exit 1
+          fi
+          echo "Startig $JAR_FILE"
+          java-jar "$JAR_FILE" > app.log 2>&1 &
           echo $! > app.pid
           
       - name: Verify Appication
@@ -72,6 +64,8 @@ jobs:
             fi
             sleep 5
           done
+
+          echo "Application failed to start"
           cat app.log
           exit 1
 
