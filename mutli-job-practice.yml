@@ -1,0 +1,25 @@
+name: Multi Job Practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Application
+        run: echo "Build completed"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Application
+        run: echo "Tests completed"
+
+  deploy:
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Application
+        run: echo "Deployments completed"
+        
